@@ -3,11 +3,15 @@
 import os
 import pygame
 from pygame.locals import *
+import random
+import numpy as np
 
 text_strings = ['<<', '>>']
+text_strings = ['z', 'o', 'u', 'z', 'h', 'e', 'k', 'u', 'n']
+
 font_file = 'calibri.ttf'
 font_size = 50
-text_color = [255, 255, 255]
+# text_color = [255, 255, 255]
 bg = [0, 0, 0]
 res = [600, 400]
 fullscreen = True
@@ -29,6 +33,9 @@ try:
     font = pygame.font.Font(font_file, size = font_size)
     text_image = []
     for s in text_strings:
+        text_color = list(np.random.choice(range(256), size = 3))
+        bg = list(np.random.choice(range(256), size = 3))
+
         text_image.append(font.render(s, True, text_color, bg))
 
     # main loop
@@ -39,7 +46,8 @@ try:
 
         my_image = text_image[n]
         size = my_image.get_size()
-        window.blit(my_image, [res[0]//2 - size[0]//2, res[1]//2 - size[1]//2])
+        # window.blit(my_image, [res[0]//2 - size[0]//2, res[1]//2 - size[1]//2])
+        window.blit(my_image, [np.random.randint(0, res[0]), np.random.randint(0, res[1])])
         
         pygame.display.flip()             # swap front and back buffers to make the image visible
         for event in pygame.event.get():  # check for events

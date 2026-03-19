@@ -4,9 +4,9 @@ import os, random, time
 import pygame
 from pygame.locals import *
 
-mask_duration = 0.017
+mask_duration = 1 # 0.017
 mask_target_interval = 0.100
-target_duration = 0.050
+target_duration = 1 # 0.050
 post_target_duration = 1.000
 text_strings = {-1: '<<', +1: '>>'}
 text_color = {'target': 3*[191], 'mask': 3*[64]}
